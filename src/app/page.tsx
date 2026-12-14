@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
 
 export default function HomePage() {
   useEffect(() => {
@@ -18,6 +17,7 @@ export default function HomePage() {
     return () => {
       // Clean up on unmount
       document.documentElement.classList.remove("is-loading", "is-gating", "has-cursor", "webgl-text", "is-revealing");
+      document.querySelectorAll("canvas.cursor").forEach((el) => el.remove());
       script.remove();
     };
   }, []);
@@ -68,7 +68,8 @@ export default function HomePage() {
         </p>
 
         <div className="hud">
-          <Link
+          {/* Full-page navigation tears down the standalone WebGL/audio module cleanly */}
+          <a
             href="/login"
             style={{
               color: "var(--ink-dim)",
@@ -85,7 +86,7 @@ export default function HomePage() {
           >
             <span>PORTAL</span>
             <span style={{ fontSize: "12px" }}>→</span>
-          </Link>
+          </a>
           <button className="sound" type="button" data-sound aria-pressed="false">
             <span className="sound__bars" aria-hidden="true">
               <i /><i /><i /><i />
